@@ -10,6 +10,8 @@ Built against `quickshell 0.3.2` / Qt 6.12; verified live on Aequalyn with
 NVIDIA machine. **Configuration Loaded**, no QML errors, no binding loops;
 real streaming chat + real read-only file access verified end-to-end.
 
+![Local LLM GUI preview](screenshots/preview.png)
+
 ---
 
 ## Requirements → what actually happens
