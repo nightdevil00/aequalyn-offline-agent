@@ -200,7 +200,7 @@ layer/overlay.
 ## Install on another Aequalyn machine
 
 ```sh
-git clone <your-repo> && cd <repo>
+git clone https://github.com/nightdevil00/aequalyn-offline-agent.git && cd aequalyn-offline-agent
 ./install.sh                       # ~/.config/quickshell, symlink to this checkout
 # options: --copy, --shell-root PATH, --state PATH, --hypr-dir PATH,
 #          --skill-dir PATH, --pkg-manager apt|pacman|paru|..., --key "SUPER + SHIFT + A",
