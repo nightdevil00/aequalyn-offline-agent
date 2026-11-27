@@ -1,0 +1,5 @@
+// Add to PluginInfo.js (map keyed by plugin id). icon = Nerd Font glyph.
+// group: "screen" | "key" | "background"; keys = shortcut as read; page: "" for none.
+
+    localLLM:      { icon: "\u{F06A9}", group: "key", keys: "Super + Shift + A", page: "",
+                     about: "Local LLM chat (Ollama / llama.cpp): install, start, download, chat; read-only file access." },

@@ -1,0 +1,4 @@
+module localLLM
+
+LocalLLM 1.0 LocalLLM.qml
+ContextReader 1.0 ContextReader.qml

@@ -1,0 +1,25 @@
+// Add to the `list` in shell/Plugins.js (Aequalyn built-in) or a Store plugin.
+// Root escalation ONLY via pinned `needsRoot` actions; never pkexec/sudo in QML.
+// `command` is argv (no shell). Adjust package manager (pacman/paru/yay/apt...)
+// to your distro. See shell/PLUGINS.md "Root". Called via:
+//   Process { command: ["aequalyn-watchdog","exec-root","<id>"] }
+
+    { id: "localLLM",      label: "Local LLM",         source: "plugins/localLLM/LocalLLM.qml",
+      needsRoot: [
+        { "id": "install-ollama",
+          "label": "Install Ollama",
+          "about": "Add the ollama package for offline local LLM inference",
+          "command": ["/usr/bin/pacman", "-S", "--noconfirm", "ollama"] },
+        { "id": "install-llamacpp",
+          "label": "Install llama.cpp",
+          "about": "Add llama.cpp (llama-server) for offline local LLM inference",
+          "command": ["/usr/bin/pacman", "-S", "--noconfirm", "llama.cpp"] },
+        { "id": "start-ollama",
+          "label": "Start Ollama service",
+          "about": "systemctl start ollama",
+          "command": ["/usr/bin/systemctl", "start", "ollama"] },
+        { "id": "stop-ollama",
+          "label": "Stop Ollama service",
+          "about": "systemctl stop ollama",
+          "command": ["/usr/bin/systemctl", "stop", "ollama"] }
+      ] },

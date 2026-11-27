@@ -1,0 +1,4 @@
+[
+  { "name": "My local feed", "url": "https://example.com/rss" },
+  { "name": "Another source", "url": "https://example.org/feed.xml" }
+]

@@ -1,0 +1,12 @@
+// 1) settings/AequalynSettings.qml : default `enabledPlugins` list
+//    add "localLLM"  ->  also add "localLLM" to `newPlugins` for existing users
+//
+// 2) shipped config/aequalyn/settings.json : `"plugins": { "enabled": [ ... ] }`
+//    add "localLLM"
+
+// example json snippet:
+{
+  "plugins": {
+    "enabled": [ "calculator", "notes", "localLLM" ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "localLLM",
+  "name": "Local LLM",
+  "version": "1.0.0",
+  "description": "GUI chat for a fully local, offline LLM: install Ollama/llama.cpp, start the service, scan hardware, download + load a model, prompt it, and read-only access to granted files/folders (OpenCode-style). Nothing leaves your machine.",
+  "author": "you",
+  "license": "MIT",
+  "group": "key",
+  "entry": "LocalLLM.qml",
+  "theme": true,
+  "sandbox": false,
+  "needsRoot": [
+    {
+      "id": "install-ollama",
+      "label": "Install Ollama",
+      "about": "Add the ollama package for offline local LLM inference",
+      "command": [
+        "/usr/bin/pacman",
+        "-S",
+        "--noconfirm",
+        "ollama"
+      ]
+    },
+    {
+      "id": "install-llamacpp",
+      "label": "Install llama.cpp",
+      "about": "Add llama.cpp (llama-server) for offline local LLM inference",
+      "command": [
+        "/usr/bin/pacman",
+        "-S",
+        "--noconfirm",
+        "llama.cpp"
+      ]
+    },
+    {
+      "id": "start-ollama",
+      "label": "Start Ollama service",
+      "about": "systemctl start ollama",
+      "command": [
+        "/usr/bin/systemctl",
+        "start",
+        "ollama"
+      ]
+    },
+    {
+      "id": "stop-ollama",
+      "label": "Stop Ollama service",
+      "about": "systemctl stop ollama",
+      "command": [
+        "/usr/bin/systemctl",
+        "stop",
+        "ollama"
+      ]
+    }
+  ],
+  "_notes": [
+    "Store plugins live in their own repo with this manifest; see aequalyn-market guidelines.",
+    "Adjust package-manager argv to your distro. No `sudo` inside; the gate adds sudo.",
+    "'sandbox': true runs it as its own process; then shared theme/KitHost + bare IPC don't cross the boundary.",
+    "A plugin may NEVER use sudo/pkexec; only needsRoot actions run as root via `aequalyn-watchdog exec-root <id>`.",
+    "llama.cpp spawns a user-owned `llama-server` child (no root); Ollama prefers a user service + root-gated system service."
+  ]
+}
