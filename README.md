@@ -12,6 +12,11 @@ real streaming chat + real read-only file access verified end-to-end.
 
 ![Local LLM GUI preview](screenshots/preview.png)
 
+> **Market submission:** a Store-ready bundle lives in
+> `market/aequalyn-plugin-localllm/`, with the compliance report and remaining
+> decisions in `docs/MARKET-COMPLIANCE.md`. The original `plugins/localLLM/`
+> stays the full-featured, built-in-style plugin.
+
 ---
 
 ## Requirements → what actually happens
