@@ -360,4 +360,8 @@ tools,options}`; `message.content`+`message.thinking`; `message.tool_calls`;
 - System `llama-server` GPU offload can vary by build/GPU; plugin **falls back
   to `-ngl 0`**. Ollama manages its own offload.
 - Sensitive-path denylist is best-effort + sandbox; don't point it at secrets.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 - Install package-manager argv is pacman (Aequalyn/Arch); adjust for your distro.
